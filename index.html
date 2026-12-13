@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090c10">
+<title>AutoScope — Know every version</title>
+<style>
+:root{--bg:#090c10;--panel:#11161d;--panel2:#171e27;--line:#26313d;--text:#f1f5f9;--muted:#93a1b1;--accent:#b9c8d8;--accent2:#7dd3fc;--green:#86efac;--amber:#fcd34d;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% -15%,#263747 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}.wrap{width:min(1180px,calc(100% - 36px));margin:auto}
+header{position:sticky;top:0;z-index:10;background:#090c10eF;backdrop-filter:blur(16px);border-bottom:1px solid #202a35}
+.nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--text);font-weight:850;font-size:20px;letter-spacing:-.7px}.mark{width:34px;height:34px;border:1px solid #6d8194;border-radius:10px;display:grid;place-items:center;background:linear-gradient(145deg,#293744,#10151c);color:#dbeafe;font-size:18px}
+nav{display:flex;gap:22px}nav a{color:var(--muted);text-decoration:none;font-size:13px;font-weight:650}nav a:hover{color:white}.navright{display:flex;gap:9px;align-items:center}
+select,.select,input{background:#0c1117;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:11px 13px;outline:none}select:focus,input:focus{border-color:#8ca4b9}
+.btn{border:1px solid #71869a;background:#dbe6ef;color:#0b1117;padding:11px 16px;border-radius:11px;font-weight:800}.btn.secondary{background:#141b23;color:#e5edf5;border-color:#2e3a47}.btn:hover{filter:brightness(1.08)}
+.hero{padding:76px 0 42px}.eyebrow{color:var(--accent2);font-size:11px;letter-spacing:2px;font-weight:850;text-transform:uppercase}.hero h1{font-size:clamp(40px,7vw,76px);line-height:.99;letter-spacing:-4px;max-width:780px;margin:18px 0}.hero h1 span{color:#9fb1c2}.lead{color:var(--muted);max-width:630px;font-size:17px}.searchbar{display:flex;gap:10px;margin-top:30px;max-width:760px}.searchbar input{flex:1;min-width:0;padding:16px 18px;font-size:15px}.quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.chip{border:1px solid var(--line);color:#b8c5d2;background:#111820;border-radius:999px;padding:6px 12px;font-size:12px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:stretch}.hero-card{border:1px solid #2c3946;background:linear-gradient(140deg,#1a2632,#10151c 70%);border-radius:24px;min-height:260px;padding:25px;position:relative;overflow:hidden}.hero-card:after{content:"";position:absolute;width:290px;height:170px;right:-35px;bottom:-55px;border:1px solid #526779;border-radius:50%;transform:rotate(-18deg);box-shadow:0 0 0 18px #24313d55,0 0 0 38px #24313d33}.hero-card .stat{font-size:46px;letter-spacing:-2px;font-weight:850}.hero-card p{color:var(--muted);max-width:260px}.side-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}.mini{background:#111820;border:1px solid var(--line);border-radius:18px;padding:19px}.mini strong{font-size:24px;display:block}.mini span{color:var(--muted);font-size:12px}
+section{padding:36px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:18px}.section-head h2{font-size:26px;letter-spacing:-1px;margin:0}.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.car-card{border:1px solid var(--line);background:linear-gradient(180deg,#151c25,#10151b);border-radius:18px;overflow:hidden}.car-art{height:142px;background:linear-gradient(145deg,#263747,#10161e);display:flex;align-items:center;justify-content:center;position:relative}.car-art:before{content:"";position:absolute;width:75%;height:46px;border:2px solid #9fb1c2;border-radius:55% 45% 22% 22%;transform:skewX(-8deg);opacity:.65}.car-art:after{content:"";position:absolute;width:60%;height:17px;bottom:31px;border-bottom:2px solid #9fb1c2;border-radius:50%;opacity:.5}.car-art .tag{position:absolute;top:12px;left:12px;background:#0a1018bb;border:1px solid #536576;border-radius:7px;padding:4px 8px;font-size:10px;color:#dbeafe}.car-body{padding:17px}.car-body h3{margin:0;font-size:17px}.meta{color:var(--muted);font-size:12px;margin:4px 0 13px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.tiny{font-size:11px;color:var(--muted)}.textbtn{background:none;border:0;color:#b9d9f0;font-weight:750;padding:0}
+.panel{background:#111820;border:1px solid var(--line);border-radius:20px;padding:22px}.controls{display:grid;grid-template-columns:1fr 1fr auto;gap:10px}.compare-table{width:100%;border-collapse:collapse;margin-top:18px;font-size:13px}.compare-table th,.compare-table td{padding:12px;border-bottom:1px solid var(--line);text-align:left}.compare-table th{color:#cbd5e1}.compare-table td:first-child{color:var(--muted);width:28%}
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.time-card{border:1px solid var(--line);border-radius:16px;padding:17px;background:#111820}.time-card .year{font-size:23px;font-weight:850}.time-card p{font-size:12px;color:var(--muted);margin:6px 0}.status{display:inline-flex;padding:4px 8px;border-radius:7px;font-size:10px;font-weight:800;background:#3a2d13;color:var(--amber)}.status.verified{background:#123323;color:var(--green)}
+.notice{border:1px solid #514321;background:#201b10;color:#e8d6a7;padding:13px 15px;border-radius:12px;font-size:12px;margin-top:14px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:12px;margin-top:35px}.footerrow{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.hidden{display:none!important}.empty{padding:24px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
+@media(max-width:800px){nav{display:none}.hero{padding-top:48px}.hero-grid{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.wrap{width:min(100% - 24px,1180px)}.nav{height:64px}.brand{font-size:18px}.hero h1{letter-spacing:-2.4px}.searchbar{flex-direction:column}.cards,.timeline,.side-stats{grid-template-columns:1fr}.controls{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.hero-card{min-height:220px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#"><span class="mark">A</span> AutoScope</a>
+<nav><a href="#brands" data-i="brands">Brands</a><a href="#compare" data-i="compare">Compare</a><a href="#history" data-i="history">Generations</a><a href="#about" data-i="sources">Sources</a></nav>
+<div class="navright"><select id="lang" aria-label="Language"><option value="en">EN</option><option value="ru">RU</option><option value="uz">UZ</option></select><a class="btn secondary" href="#compare" data-i="compareBtn">Compare cars</a></div>
+</div></header>
+<main class="wrap">
+<section class="hero">
+<div class="eyebrow" data-i="eyebrow">GLOBAL CHINESE AUTOMOTIVE DATABASE</div>
+<div class="hero-grid">
+<div>
+<h1 data-i="headline">Know every <span>version.</span></h1>
+<p class="lead" data-i="lead">Explore Chinese car generations, identify facelifts and compare specifications — all in one place.</p>
+<div class="searchbar"><input id="search" type="search" placeholder="Search brand, model or year..." data-ph="search"><button class="btn" id="searchBtn" data-i="searchBtn">Search</button></div>
+<div class="quick"><span class="chip">BYD</span><span class="chip">Geely</span><span class="chip">Chery</span><span class="chip">Zeekr</span><span class="chip">Changan</span><span class="chip">Haval</span></div>
+</div>
+<div class="hero-card"><div class="eyebrow" data-i="research">RESEARCH, NOT GUESSWORK</div><div class="stat">01 → ∞</div><p data-i="heroNote">Trace a model from its first generation to the latest confirmed update.</p><div class="tiny">MODEL HISTORY • SPECS • SOURCES</div></div>
+</div>
+</section>
+<section id="brands">
+<div class="section-head"><div><h2 data-i="featured">Explore models</h2><p data-i="featuredSub">A starter collection to demonstrate the AutoScope experience.</p></div><span class="tiny" data-i="demo">DEMO DATASET</span></div>
+<div id="carGrid" class="cards"></div>
+</section>
+<section id="compare">
+<div class="section-head"><div><h2 data-i="compareTitle">Side-by-side comparison</h2><p data-i="compareSub">Choose two models and inspect key specifications.</p></div></div>
+<div class="panel">
+<div class="controls"><select id="carA" aria-label="First car"></select><select id="carB" aria-label="Second car"></select><button class="btn" id="compareAction" data-i="compareBtn">Compare cars</button></div>
+<div id="comparison"></div>
+</div>
+</section>
+<section id="history">
+<div class="section-head"><div><h2 data-i="historyTitle">Generation & facelift tracker</h2><p data-i="historySub">A structured history separates facelift updates from new generations.</p></div></div>
+<div class="panel">
+<div class="controls"><select id="historyCar" aria-label="Choose model"></select><div></div><span class="tiny" style="align-self:center" data-i="classification">Classification status</span></div>
+<div id="timeline" class="timeline" style="margin-top:16px"></div>
+<div class="notice" data-i="disclaimer">Important: This first prototype uses illustrative sample records, not a verified automotive database. Confirmed production years, facelift labels and specifications must be populated from cited manufacturer or trusted sources before publication.</div>
+</div>
+</section>
+<section id="about">
+<div class="section-head"><div><h2 data-i="sourcesTitle">Evidence-first data</h2><p data-i="sourcesSub">Every important claim should be traceable to its source.</p></div></div>
+<div class="cards">
+<div class="mini"><strong>Manufacturer</strong><span data-i="manufacturer">Official model pages, press releases and launch announcements.</span></div>
+<div class="mini"><strong>Technical</strong><span data-i="technical">Homologation records, technical documents and market specifications.</span></div>
+<div class="mini"><strong>Editorial</strong><span data-i="editorial">Trusted automotive publications, with publication date and link.</span></div>
+</div>
+</section>
+</main>
+<footer><div class="wrap footerrow"><span>© 2026 AutoScope — Independent research concept</span><span data-i="footer">Not affiliated with any vehicle manufacturer. Demo content is illustrative.</span></div></footer>
+<script>
+const cars=[
+{id:"song",brand:"BYD",model:"Song Plus",year:"2021–present",type:"SUV · PHEV / EV",power:"Market-dependent",range:"Market-dependent",battery:"Varies by version",note:"Model family; market-specific naming and updates require validation.",history:[["2021","Initial model launch","generation"],["2023","Possible market-specific exterior / equipment update","unverified"],["2024–25","Later versions; verify market and powertrain","unverified"]]},
+{id:"monjaro",brand:"Geely",model:"Monjaro (Xingyue L)",year:"2021–present",type:"SUV · ICE",power:"Market-dependent",range:"N/A",battery:"N/A",note:"Export name and domestic-market name may differ.",history:[["2021","Initial model launch","generation"],["2023–25","Updates vary by market and trim","unverified"]]},
+{id:"001",brand:"Zeekr",model:"001",year:"2021–present",type:"Shooting brake · EV",power:"Version-dependent",range:"Test cycle dependent",battery:"Version-dependent",note:"Major specification changes require exact market, model year and trim.",history:[["2021","Initial model launch","generation"],["2024","Major model update reported; verify regional specification","unverified"],["2025+","Subsequent model-year changes require source review","unverified"]]},
+{id:"tiggo8",brand:"Chery",model:"Tiggo 8 Pro",year:"2021–present",type:"SUV · ICE / PHEV by market",power:"Market-dependent",range:"N/A / varies",battery:"Powertrain-dependent",note:"Tiggo 8 naming, equipment and powertrains vary substantially by country.",history:[["2021","Model family launch period","generation"],["2022–25","Regional facelift and trim changes need verification","unverified"]]},
+{id:"cs75",brand:"Changan",model:"CS75 Plus",year:"2019–present",type:"SUV · ICE",power:"Market-dependent",range:"N/A",battery:"N/A",note:"Generation and facelift timeline should be confirmed against China-market records.",history:[["2019","First generation launch","generation"],["2021+","Subsequent redesigns / updates; validate exact dates","unverified"]]},
+{id:"h6",brand:"Haval",model:"H6",year:"2011–present",type:"SUV · ICE / hybrid by market",power:"Market-dependent",range:"N/A / varies",battery:"Powertrain-dependent",note:"Multiple generations and regional versions; avoid merging them.",history:[["2011","First generation launch","generation"],["2021","Third generation launch period","generation"],["2024+","Later update claims need regional source verification","unverified"]]}
+];
+const translations={
+en:{brands:"Brands",compare:"Compare",history:"Generations",sources:"Sources",compareBtn:"Compare cars",eyebrow:"GLOBAL CHINESE AUTOMOTIVE DATABASE",headline:'Know every <span>version.</span>',lead:"Explore Chinese car generations, identify facelifts and compare specifications — all in one place.",search:"Search brand, model or year...",searchBtn:"Search",research:"RESEARCH, NOT GUESSWORK",heroNote:"Trace a model from its first generation to the latest confirmed update.",featured:"Explore models",featuredSub:"A starter collection to demonstrate the AutoScope experience.",demo:"DEMO DATASET",compareTitle:"Side-by-side comparison",compareSub:"Choose two models and inspect key specifications.",historyTitle:"Generation & facelift tracker",historySub:"A structured history separates facelift updates from new generations.",classification:"Classification status",disclaimer:"Important: This first prototype uses illustrative sample records, not a verified automotive database. Confirmed production years, facelift labels and specifications must be populated from cited manufacturer or trusted sources before publication.",sourcesTitle:"Evidence-first data",sourcesSub:"Every important claim should be traceable to its source.",manufacturer:"Official model pages, press releases and launch announcements.",technical:"Homologation records, technical documents and market specifications.",editorial:"Trusted automotive publications, with publication date and link.",footer:"Not affiliated with any vehicle manufacturer. Demo content is illustrative.",year:"Years",category:"Category",power:"Power",range:"Range",battery:"Battery",notes:"Notes",timeline:"Timeline",generation:"Generation",unverified:"Needs verification",noResults:"No matching models found.",selectModel:"Select a model",searchEmpty:"Try a brand or model name."},
+ru:{brands:"Бренды",compare:"Сравнение",history:"Поколения",sources:"Источники",compareBtn:"Сравнить",eyebrow:"ГЛОБАЛЬНАЯ БАЗА КИТАЙСКИХ АВТОМОБИЛЕЙ",headline:'Знайте каждую <span>версию.</span>',lead:"Изучайте поколения китайских автомобилей, находите рестайлинги и сравнивайте характеристики.",search:"Марка, модель или год...",searchBtn:"Найти",research:"ФАКТЫ, А НЕ ДОГАДКИ",heroNote:"Проследите историю модели от первого поколения до последнего подтверждённого обновления.",featured:"Каталог моделей",featuredSub:"Стартовая подборка для демонстрации AutoScope.",demo:"ДЕМО-ДАННЫЕ",compareTitle:"Сравнение автомобилей",compareSub:"Выберите две модели и сравните основные характеристики.",historyTitle:"История поколений и рестайлингов",historySub:"Отделяем рестайлинг от выхода нового поколения.",classification:"Статус проверки",disclaimer:"Важно: прототип содержит демонстрационные записи, а не проверенную базу данных. Перед публикацией годы выпуска, рестайлинги и характеристики необходимо подтвердить ссылками на официальные или надёжные источники.",sourcesTitle:"Данные с подтверждениями",sourcesSub:"У каждого важного факта должен быть источник.",manufacturer:"Официальные страницы моделей, пресс-релизы и анонсы.",technical:"Документы омологации, технические документы и рыночные спецификации.",editorial:"Надёжные автомобильные издания с датой публикации и ссылкой.",footer:"Не связан с производителями автомобилей. Данные приведены для демонстрации.",year:"Годы",category:"Категория",power:"Мощность",range:"Запас хода",battery:"Батарея",notes:"Примечания",timeline:"История",generation:"Поколение",unverified:"Требует проверки",noResults:"Модели не найдены.",selectModel:"Выберите модель",searchEmpty:"Введите марку или модель."},
+uz:{brands:"Brendlar",compare:"Taqqoslash",history:"Avlodlar",sources:"Manbalar",compareBtn:"Taqqoslash",eyebrow:"XITOY AVTOMOBILLARI GLOBAL BAZASI",headline:'Har bir <span>versiyani</span> biling.',lead:"Xitoy avtomobillari avlodlarini o‘rganing, restaylinglarni aniqlang va texnik xususiyatlarni taqqoslang.",search:"Brend, model yoki yilni kiriting...",searchBtn:"Qidirish",research:"TAXMIN EMAS, DALIL",heroNote:"Modelning birinchi avlodidan so‘nggi tasdiqlangan yangilanishigacha tarixini kuzating.",featured:"Modellar katalogi",featuredSub:"AutoScope imkoniyatlarini ko‘rsatadigan boshlang‘ich to‘plam.",demo:"NAMUNAVIY MA'LUMOT",compareTitle:"Yonma-yon taqqoslash",compareSub:"Ikki modelni tanlang va asosiy xususiyatlarini solishtiring.",historyTitle:"Avlodlar va restayling tarixi",historySub:"Restaylingni yangi avloddan alohida tasniflaymiz.",classification:"Tekshiruv holati",disclaimer:"Muhim: bu prototipda namuna ma'lumotlar ishlatilgan, ular tasdiqlangan avtomobil bazasi emas. Ishlab chiqarilgan yillar, restayling belgilari va texnik xususiyatlar e'lon qilishdan oldin rasmiy yoki ishonchli manbalar bilan tasdiqlanishi kerak.",sourcesTitle:"Manbaga asoslangan ma'lumot",sourcesSub:"Har bir muhim faktning tekshiriladigan manbasi bo‘lishi kerak.",manufacturer:"Ishlab chiqaruvchining rasmiy sahifalari, press-relizlar va taqdimotlar.",technical:"Sertifikatlash hujjatlari, texnik hujjatlar va bozor spetsifikatsiyalari.",editorial:"Nashr sanasi va havolasi ko‘rsatilgan ishonchli avtomobil nashrlari.",footer:"Avtomobil ishlab chiqaruvchilari bilan bog‘liq emas. Demo ma'lumotlar namuna sifatida berilgan.",year:"Yillar",category:"Toifa",power:"Quvvat",range:"Yurish masofasi",battery:"Batareya",notes:"Izoh",timeline:"Tarix",generation:"Avlod",unverified:"Tekshirish kerak",noResults:"Mos model topilmadi.",selectModel:"Modelni tanlang",searchEmpty:"Brend yoki model nomini kiriting."}
+};
+let lang="en";
+const t=k=>translations[lang][k]||translations.en[k]||k;
+function renderCards(list=cars){const grid=document.getElementById("carGrid");grid.innerHTML=list.length?list.map(c=>`<article class="car-card"><div class="car-art"><span class="tag">${c.brand}</span></div><div class="car-body"><h3>${c.brand} ${c.model}</h3><div class="meta">${c.year} · ${c.type}</div><div class="row"><span class="tiny">${c.note}</span><button class="textbtn" onclick="showHistory('${c.id}')">History ↗</button></div></div></article>`).join(""):`<div class="empty">${t("noResults")}</div>`}
+function fillSelects(){["carA","carB","historyCar"].forEach((id)=>{const el=document.getElementById(id);el.innerHTML=cars.map(c=>`<option value="${c.id}">${c.brand} ${c.model}</option>`).join("")});document.getElementById("carB").value="001";}
+function compare(){const a=cars.find(c=>c.id===carA.value),b=cars.find(c=>c.id===carB.value);const fields=[["year",a.year,b.year],["category",a.type,b.type],["power",a.power,b.power],["range",a.range,b.range],["battery",a.battery,b.battery],["notes",a.note,b.note]];document.getElementById("comparison").innerHTML=`<table class="compare-table"><thead><tr><th></th><th>${a.brand} ${a.model}</th><th>${b.brand} ${b.model}</th></tr></thead><tbody>${fields.map(x=>`<tr><td>${t(x[0])}</td><td>${x[1]}</td><td>${x[2]}</td></tr>`).join("")}</tbody></table>`}
+function renderTimeline(id){const c=cars.find(x=>x.id===id)||cars[0];document.getElementById("timeline").innerHTML=c.history.map(h=>`<div class="time-card"><div class="year">${h[0]}</div><p>${h[1]}</p><span class="status ${h[2]==="generation"?"verified":""}">${h[2]==="generation"?t("generation"):t("unverified")}</span></div>`).join("")}
+function showHistory(id){document.getElementById("historyCar").value=id;renderTimeline(id);document.getElementById("history").scrollIntoView({behavior:"smooth"})}
+function applyLang(){document.documentElement.lang=lang;document.querySelectorAll("[data-i]").forEach(el=>{const k=el.dataset.i;el.innerHTML=t(k)});document.getElementById("search").placeholder=t("search");compare();renderTimeline(historyCar.value)}
+document.getElementById("lang").addEventListener("change",e=>{lang=e.target.value;applyLang()});
+document.getElementById("searchBtn").addEventListener("click",()=>{const q=search.value.trim().toLowerCase();renderCards(cars.filter(c=>(c.brand+" "+c.model+" "+c.year).toLowerCase().includes(q)))});
+document.getElementById("search").addEventListener("keydown",e=>{if(e.key==="Enter")searchBtn.click()});
+document.getElementById("compareAction").addEventListener("click",compare);
+document.getElementById("historyCar").addEventListener("change",e=>renderTimeline(e.target.value));
+fillSelects();renderCards();compare();renderTimeline(cars[0].id);
+</script>
+</body></html>
